@@ -6,6 +6,7 @@
   <meta name="google-site-verification" content="thHt9eKw2qbpQFsiS0BaW3d_8GAXZ3ZDtiRsxlmdoAo" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="canonical" href="https://swimrun-royan.com/">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
   
 <style>
   :root{--navy:#132a4c;--pink:#e5127d;}
@@ -17,7 +18,7 @@
   nav ul{display:flex;gap:20px;list-style:none;flex-wrap:wrap;}
   nav a{font-weight:600;text-transform:uppercase;font-size:13px;}
   .btn{background:var(--pink);color:#fff;padding:14px 32px;border-radius:30px;font-weight:700;text-transform:uppercase;display:inline-block;border:none;cursor:pointer;}
-  .hero{position:relative;text-align:center;padding:100px 20px;background:linear-gradient(rgba(19,42,76,.55),rgba(19,42,76,.55)),url('images/background_accueil.png') center/cover no-repeat;color:#fff;}
+  .hero{position:relative;text-align:center;padding:100px 20px;background:linear-gradient(rgba(19,42,76,.55),rgba(19,42,76,.55)),url('https://swimrun-royan.com/images/background_accueil.png') center/cover no-repeat;color:#fff;}
   .hero .tag{letter-spacing:3px;font-weight:600;}
   .hero h1{font-size:64px;margin:10px 0;text-transform:uppercase;}
   .hero .date{font-size:28px;font-weight:700;margin-bottom:24px;letter-spacing:2px;}
@@ -51,13 +52,34 @@
   .collectivites{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));margin-top:24px;}
   .collectivites .partner{height:95px;}
   @media(max-width:600px){.partners-grid{grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:14px;}.partner{height:85px;padding:12px;}}
+  /* --- Cartes des parcours --- */
+  button.card{border:3px solid transparent;cursor:pointer;color:inherit;font:inherit;transition:transform .2s,box-shadow .2s,border-color .2s;}
+  button.card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,.12);}
+  button.card[aria-pressed="true"]{border-color:var(--pink);}
+  .card .voir{display:block;margin-top:12px;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--pink);}
+  .card[aria-pressed="true"] .voir::after{content:" \2713";}
+  .parcours-box{margin-top:40px;background:#fff;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.08);overflow:hidden;}
+  .parcours-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:18px 24px;background:var(--navy);color:#fff;}
+  .parcours-head h4{font-size:18px;text-transform:uppercase;letter-spacing:1px;}
+  .parcours-head .chiffres{display:flex;gap:20px;font-size:14px;flex-wrap:wrap;}
+  .parcours-head .chiffres b{color:var(--pink);font-size:16px;}
+  #carte-parcours{height:460px;width:100%;background:#e8eef3;}
+  .parcours-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:14px 24px;font-size:13px;}
+  .legende{display:flex;gap:18px;flex-wrap:wrap;align-items:center;}
+  .legende span{display:inline-flex;align-items:center;gap:6px;}
+  .pastille{width:12px;height:12px;border-radius:50%;display:inline-block;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25);}
+  .trait{width:22px;height:5px;border-radius:3px;background:var(--pink);display:inline-block;}
+  .gpx-link{color:var(--pink);font-weight:700;}
+  .note-parcours{font-size:12px;opacity:.7;margin-top:10px;text-align:center;}
+  .leaflet-container{font-family:Arial,sans-serif;}
+  @media(max-width:600px){#carte-parcours{height:340px;}.parcours-head,.parcours-foot{padding:14px 16px;}}
 
 </style>
 </head>
 <body>
 
 <header>
-  <a href="#accueil"><img src="images/logo.png" alt="Logo SwimRun Royan"></a>
+  <a href="#accueil"><img src="https://swimrun-royan.com/images/logo.png" alt="Logo SwimRun Royan"></a>
   <nav>
     <ul>
       <li><a href="#presentation">Presentation</a></li>
@@ -112,20 +134,44 @@
     <h2>3 distances</h2>
     <p>3 raisons de participer</p>
   </div>
-  <div class="grid3">
-    <div class="card">
-      <img src="images/S.png" alt="Format S">
+  <div class="grid3" role="group" aria-label="Choisir un format pour afficher son parcours">
+    <button type="button" class="card" data-format="S" aria-pressed="true" aria-controls="carte-parcours">
+      <img src="https://swimrun-royan.com/images/S.png" alt="Format S">
       <div class="distance">10 KM</div>
-    </div>
-    <div class="card">
-      <img src="images/M.png" alt="Format M">
+      <span class="voir">Voir le parcours</span>
+    </button>
+    <button type="button" class="card" data-format="M" aria-pressed="false" aria-controls="carte-parcours">
+      <img src="https://swimrun-royan.com/images/M.png" alt="Format M">
       <div class="distance">15 KM</div>
-    </div>
-    <div class="card">
-      <img src="images/L.png" alt="Format L">
+      <span class="voir">Voir le parcours</span>
+    </button>
+    <button type="button" class="card" data-format="L" aria-pressed="false" aria-controls="carte-parcours">
+      <img src="https://swimrun-royan.com/images/L.png" alt="Format L">
       <div class="distance">29 KM</div>
+      <span class="voir">Voir le parcours</span>
+    </button>
+  </div>
+
+  <div class="parcours-box" id="parcours">
+    <div class="parcours-head">
+      <h4 id="parcours-titre">Parcours format S</h4>
+      <div class="chiffres">
+        <span>Distance : <b id="parcours-km">10 km</b></span>
+        <span>Denivele positif : <b id="parcours-dplus">~140 m</b></span>
+      </div>
+    </div>
+    <div id="carte-parcours" role="region" aria-label="Carte interactive du parcours"></div>
+    <div class="parcours-foot">
+      <div class="legende" id="parcours-legende">
+        <span><i class="trait"></i>Parcours</span>
+        <span><i class="pastille" style="background:#1fa34a"></i>Depart</span>
+        <span><i class="pastille" style="background:#132a4c"></i>Arrivee</span>
+        <span id="leg-ravito"><i class="pastille" style="background:#f39c12"></i>Ravitaillement</span>
+      </div>
+      <a class="gpx-link" id="parcours-gpx" href="gpx/SwimRun-Royan-Parcours-S.gpx" download>Telecharger le GPX de ce parcours</a>
     </div>
   </div>
+  <p class="note-parcours">Traces indicatifs issus des fichiers GPX de l'organisation, susceptibles d'evoluer. Cliquez sur la carte pour zoomer avec la molette.</p>
 </section>
 
 <section id="challenge" class="alt-bg">
@@ -137,8 +183,8 @@
     </p>
   </div>
   <div class="two-col">
-    <img src="images/swiper_1.png" alt="Depart dans l'eau">
-    <img src="images/swiper2.jpg" alt="Sortie de l'eau dans les vagues">
+    <img src="https://swimrun-royan.com/images/swiper_1.png" alt="Depart dans l'eau">
+    <img src="https://swimrun-royan.com/images/swiper2.jpg" alt="Sortie de l'eau dans les vagues">
   </div>
 </section>
 
@@ -150,30 +196,30 @@
     <p class="lead">Le SwimRun Cote de Beaute existe grace a l'engagement de ses partenaires et au soutien des collectivites du littoral. Merci a eux pour l'edition 2026.</p>
   </div>
   <div class="partners-grid">
-    <div class="partner"><img src="images/partenaires/futuroscope.png" alt="Futuroscope" loading="lazy"></div>
-    <div class="partner"><img src="images/partenaires/super-u.png" alt="Super U" loading="lazy"></div>
-    <div class="partner"><img src="images/partenaires/invivo.png" alt="InVivo" loading="lazy"></div>
-    <div class="partner"><img src="images/partenaires/arena.png" alt="Arena" loading="lazy"></div>
-    <div class="partner"><img src="images/partenaires/art-et-carrelage.png" alt="Art & Carrelage" loading="lazy"></div>
-    <div class="partner"><img src="images/partenaires/tolede-groupe.png" alt="Tolede Groupe" loading="lazy"></div>
-    <div class="partner"><img src="images/partenaires/gazon-motos.png" alt="Gazon Motos" loading="lazy"></div>
-    <div class="partner"><img src="images/partenaires/sport-2000-vaux-sur-mer.png" alt="Sport 2000 Vaux-sur-Mer" loading="lazy"></div>
-    <div class="partner"><img src="images/partenaires/royan-atlantique.png" alt="Royan Atlantique" loading="lazy"></div>
-    <div class="partner"><img src="images/partenaires/efficity.png" alt="effiCity" loading="lazy"></div>
-    <div class="partner"><img src="images/partenaires/daniez.png" alt="Daniez" loading="lazy"></div>
-    <div class="partner"><img src="images/partenaires/domaine-gardrat.png" alt="Domaine Gardrat" loading="lazy"></div>
-    <div class="partner"><img src="images/partenaires/domaine-des-claires.png" alt="Domaine des Claires" loading="lazy"></div>
-    <div class="partner"><img src="images/partenaires/one-seven.png" alt="One Seven" loading="lazy"></div>
-    <div class="partner"><img src="images/partenaires/grenon-espaces-verts.png" alt="Grenon Espaces Verts" loading="lazy"></div>
+    <div class="partner"><img src="https://swimrun-royan.com/images/partenaires/futuroscope.png" alt="Futuroscope" loading="lazy"></div>
+    <div class="partner"><img src="https://swimrun-royan.com/images/partenaires/super-u.png" alt="Super U" loading="lazy"></div>
+    <div class="partner"><img src="https://swimrun-royan.com/images/partenaires/invivo.png" alt="InVivo" loading="lazy"></div>
+    <div class="partner"><img src="https://swimrun-royan.com/images/partenaires/arena.png" alt="Arena" loading="lazy"></div>
+    <div class="partner"><img src="https://swimrun-royan.com/images/partenaires/art-et-carrelage.png" alt="Art & Carrelage" loading="lazy"></div>
+    <div class="partner"><img src="https://swimrun-royan.com/images/partenaires/tolede-groupe.png" alt="Tolede Groupe" loading="lazy"></div>
+    <div class="partner"><img src="https://swimrun-royan.com/images/partenaires/gazon-motos.png" alt="Gazon Motos" loading="lazy"></div>
+    <div class="partner"><img src="https://swimrun-royan.com/images/partenaires/sport-2000-vaux-sur-mer.png" alt="Sport 2000 Vaux-sur-Mer" loading="lazy"></div>
+    <div class="partner"><img src="https://swimrun-royan.com/images/partenaires/royan-atlantique.png" alt="Royan Atlantique" loading="lazy"></div>
+    <div class="partner"><img src="https://swimrun-royan.com/images/partenaires/efficity.png" alt="effiCity" loading="lazy"></div>
+    <div class="partner"><img src="https://swimrun-royan.com/images/partenaires/daniez.png" alt="Daniez" loading="lazy"></div>
+    <div class="partner"><img src="https://swimrun-royan.com/images/partenaires/domaine-gardrat.png" alt="Domaine Gardrat" loading="lazy"></div>
+    <div class="partner"><img src="https://swimrun-royan.com/images/partenaires/domaine-des-claires.png" alt="Domaine des Claires" loading="lazy"></div>
+    <div class="partner"><img src="https://swimrun-royan.com/images/partenaires/one-seven.png" alt="One Seven" loading="lazy"></div>
+    <div class="partner"><img src="https://swimrun-royan.com/images/partenaires/grenon-espaces-verts.png" alt="Grenon Espaces Verts" loading="lazy"></div>
   </div>
   <p class="partners-sub">Avec le soutien des collectivites</p>
   <div class="partners-grid collectivites">
-    <div class="partner"><img src="images/partenaires/la-charente-maritime.png" alt="La Charente-Maritime" loading="lazy"></div>
-    <div class="partner"><img src="images/partenaires/ville-de-royan.png" alt="Ville de Royan" loading="lazy"></div>
-    <div class="partner"><img src="images/partenaires/saint-palais-sur-mer.png" alt="Saint-Palais-sur-Mer" loading="lazy"></div>
-    <div class="partner"><img src="images/partenaires/saint-georges-de-didonne.png" alt="Saint-Georges-de-Didonne" loading="lazy"></div>
-    <div class="partner"><img src="images/partenaires/vaux-sur-mer.png" alt="Vaux-sur-Mer" loading="lazy"></div>
-    <div class="partner"><img src="images/partenaires/les-mathes-la-palmyre.png" alt="Les Mathes - La Palmyre" loading="lazy"></div>
+    <div class="partner"><img src="https://swimrun-royan.com/images/partenaires/la-charente-maritime.png" alt="La Charente-Maritime" loading="lazy"></div>
+    <div class="partner"><img src="https://swimrun-royan.com/images/partenaires/ville-de-royan.png" alt="Ville de Royan" loading="lazy"></div>
+    <div class="partner"><img src="https://swimrun-royan.com/images/partenaires/saint-palais-sur-mer.png" alt="Saint-Palais-sur-Mer" loading="lazy"></div>
+    <div class="partner"><img src="https://swimrun-royan.com/images/partenaires/saint-georges-de-didonne.png" alt="Saint-Georges-de-Didonne" loading="lazy"></div>
+    <div class="partner"><img src="https://swimrun-royan.com/images/partenaires/vaux-sur-mer.png" alt="Vaux-sur-Mer" loading="lazy"></div>
+    <div class="partner"><img src="https://swimrun-royan.com/images/partenaires/les-mathes-la-palmyre.png" alt="Les Mathes - La Palmyre" loading="lazy"></div>
   </div>
   <p class="center" style="margin-top:48px;font-size:14px;">
     <strong>Devenir partenaire du SwimRun Cote de Beaute</strong><br>
@@ -207,6 +253,79 @@
   </nav>
   <p>2026 SwimRun Royan Cote de Beaute. Tous droits reserves.</p>
 </footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+(function(){
+  /* Traces des parcours (fichiers GPX de l'organisation, encodes pour alleger la page) */
+  var TRACES = {
+    S: "mwmuGnugEjEo[uDuAe@p@g@fBi@dAd@bA{A`I?vBZfCzAlGl@XzBsAdADh@NNTRMx@jDhFvHrB|AXl@dB`A^InAj@At@_A[[|@Af@|EvIeKz@Kj@Bj@_@]l@fBpIbGRp@Q`FAlIn@nAQ`ADj@x@fBc@`Dc@zAsAt@{@Hs@eBSKkCE{A`@|E|K_IaABr@f@t@Hh@q@`FsCnAkAK[\\]xACd@H\\`CrExBh@RNPt@Kt@eCrEwDrIw@Xu@OwCaEqDqAoBMc@[}@DYSoChGuEhPRn@|@jA\\vAnHrF~N}VZuCv@Sn@w@|CmHdCsEH_AOk@eAg@aAM}BcEG]Fq@pIhCyHsELq@nAFrCoAp@aFIi@g@u@Cs@nAsDIa@eAqAFWzA_BPXfEJ^Lr@dBz@IjAg@j@iBb@aDy@gBEk@PaAo@oAAqFVaHIi@S_@iIgGm@gB^\\Ck@Ji@jKs@eFsICg@b@mA|@VH[GQiAk@e@FcBaAYm@uB}AgFwHy@kDSLOUi@OeAE{BrAm@YW}@fAu@",
+    M: "_usuGzszEsCnMqk@piA`D`DlKoTqBkDvXcf@dKvDoCgQnH}P`@SESVJ\\W`DcN|FePdGiRVHrCwApAQtAiBAk@c@{BGqE[_F}@{GHy@`Cs@`@VtBmCE]hAmCfAiF`@y@n@iC\\eHIc@wBuAa@y@M{AXeH\\uBh@cBhCiFdHgH~DqCb@_EKW?o@jBoAbAbF^_@~AsDB]}@cB{CqK}AeCpDiJpArCnAyBjAqAdDeMXqCMOLIvEwOt@aDhCwLA{A`Ae@nEwTz@uCr@w@`@qAr@oAl@qDWmAV}BA}@~DkMr@{DjAw@XgAfAmAdA{B~CkDbAuB`@_BNgCoBsCk@oBLa@CQVIp@LpBsABPfCaAZYGQ`AgApA_CJXv@a@z@MESjAu@jBqCt@aEReDWe@uA_@BQ[i@DQt@q@nEc@v@a@xAqDP}@Ou@dNyVl@qC|Ay@nDiIdCsEJu@Qu@eAg@gAQwBcEGi@HYtIhCsG{Fv@MlCkAp@aFIi@g@u@Cq@|HhA_EwL~@QjCDRJ`@rAf@RpBs@j@iBb@iDy@_BEk@PaAo@oACoJLmCKqAmGsECW}@i@m@gB^\\?iA|K}@gFkKV{@~@VFm@yAo@]FcBaA]i@qBaBeFuH{@mDSLOUi@OeAE{BrAm@YW}@tAcA",
+    L: "wtsuGrrzEsb@zaAqLjVxCxCjKsUoBmEsJlQaY|_@{@m@mcA|y@}DpEmPh[pP`XGM\\Cx@q@xAa@`@Dh@f@r@uCpGqBdFbBjKgYcEwJnIoUhx@sjAzDvBpKcV}AmD|Wee@rJlDqBkPhF}Pv@e@`A^^k@l@cBFy@rA_Gh@_A`@gBfFuMAg@l@mBbC}F^wA`@u@p@g@Hm@vAo@nAQvAiBg@yDE_E[_F}@{GHy@`Cs@`@VtBmCE]nAuC`AaF`@y@n@iC\\eHIc@wBuAa@y@M{AXeH\\uBh@cBhCiFdHgH~DqCb@_EKW?o@jBoAbAbF^_@~AsDB]}@cB{CqK}AeCpDiJpArCnAyBhAeAfDsMVkCKSLIlFwQhDyOB_@Oq@`@Ff@s@rDeQ|AiGn@y@tAaDl@qDWmAV}B?{@UYg@M]eDJi@n@s@C_@c@o@ReBg@iBW{Cj@_@`AHVZ\\hAj@f@lB^l@cAdAm@XgAfAmAdA{BlBmBvAqB~@aDNgCoBsCk@oBLg@RKbATdA_AdDuAtAyA|A_Cv@a@lB[lAcBdAqBjAgICo@Ye@aBYYa@BYt@q@jCQzBs@xAqDP}@Mm@rNmWZ_C~A_AnDiIdCsEJm@Q}@eAg@gAQcCeFR_ApI`DcIkEV{@fAFrCoAp@aFIi@g@u@Cs@bIbAmEkLfAUjCDRJ`@rAb@RtBs@j@iBb@iDy@_BEk@PaAo@oAB{PKa@gGeECW}@i@m@cB^XDsArKu@oF}J\\kAjA^?s@uAo@_@HcBaA[o@sB{AgFwHy@kDSLMUk@OeAE{BrAm@YW}@r@g@XsBrBkIpB}OrKmD`D}AzEgIiHuObIuKjH}IzCaDjM_LzE{CbGkBlPqCr@FWnBqXhGqCrBpC`NqUfOiCiIwPpRmAa@uL`QkHrOq@tBS~@^X}AdICtCZfCbAnEjA{@"
+  };
+  var INFOS = {
+    S: {km:"10 km", dplus:"~140 m", ravitos:[[45.62263,-1.05197]]},
+    M: {km:"15 km", dplus:"~170 m", ravitos:[]},
+    L: {km:"29 km", dplus:"~220 m", ravitos:[[45.68009,-1.158],[45.65194,-1.12421],[45.63517,-1.07682],[45.62258,-1.05198],[45.62307,-1.02751],[45.60812,-1.00852]]}
+  };
+  function decode(s){
+    var i=0,lat=0,lng=0,pts=[];
+    while(i<s.length){
+      var b,sh=0,r=0;
+      do{b=s.charCodeAt(i++)-63;r|=(b&31)<<sh;sh+=5;}while(b>=32);
+      lat+=(r&1)?~(r>>1):(r>>1);
+      sh=0;r=0;
+      do{b=s.charCodeAt(i++)-63;r|=(b&31)<<sh;sh+=5;}while(b>=32);
+      lng+=(r&1)?~(r>>1):(r>>1);
+      pts.push([lat/1e5,lng/1e5]);
+    }
+    return pts;
+  }
+  var el=document.getElementById('carte-parcours');
+  if(!el || typeof L==='undefined') return;
+  var map=L.map(el,{scrollWheelZoom:false});
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{
+    maxZoom:19,subdomains:'abcd',
+    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+  }).addTo(map);
+  map.on('click',function(){map.scrollWheelZoom.enable();});
+  map.on('mouseout',function(){map.scrollWheelZoom.disable();});
+  var calque=L.layerGroup().addTo(map);
+  function point(ll,couleur,texte,taille){
+    return L.circleMarker(ll,{radius:taille||8,color:'#fff',weight:3,fillColor:couleur,fillOpacity:1}).bindTooltip(texte);
+  }
+  function afficher(f){
+    var pts=decode(TRACES[f]),inf=INFOS[f];
+    calque.clearLayers();
+    L.polyline(pts,{color:'#ffffff',weight:9,opacity:.9}).addTo(calque);
+    var ligne=L.polyline(pts,{color:'#e5127d',weight:5}).addTo(calque);
+    inf.ravitos.forEach(function(r){point(r,'#f39c12','Ravitaillement',6).addTo(calque);});
+    var d=pts[0],a=pts[pts.length-1];
+    var boucle=Math.abs(d[0]-a[0])<0.0005&&Math.abs(d[1]-a[1])<0.0005;
+    if(boucle){ point(d,'#1fa34a','Depart et arrivee').addTo(calque); }
+    else{ point(a,'#132a4c','Arrivee').addTo(calque); point(d,'#1fa34a','Depart').addTo(calque); }
+    map.fitBounds(ligne.getBounds(),{padding:[30,30]});
+    document.getElementById('parcours-titre').textContent='Parcours format '+f;
+    document.getElementById('parcours-km').textContent=inf.km;
+    document.getElementById('parcours-dplus').textContent=inf.dplus;
+    var g=document.getElementById('parcours-gpx');
+    g.href='gpx/SwimRun-Royan-Parcours-'+f+'.gpx';
+    g.setAttribute('download','SwimRun-Royan-Parcours-'+f+'.gpx');
+    document.getElementById('leg-ravito').style.display=inf.ravitos.length?'':'none';
+    document.querySelectorAll('#courses button.card').forEach(function(b){
+      b.setAttribute('aria-pressed',b.getAttribute('data-format')===f?'true':'false');
+    });
+  }
+  document.querySelectorAll('#courses button.card').forEach(function(b){
+    b.addEventListener('click',function(){
+      afficher(b.getAttribute('data-format'));
+      var box=document.getElementById('parcours');
+      if(box.getBoundingClientRect().top>window.innerHeight*0.6){box.scrollIntoView({behavior:'smooth',block:'start'});}
+    });
+  });
+  afficher('S');
+})();
+</script>
 
 </body>
 </html>
