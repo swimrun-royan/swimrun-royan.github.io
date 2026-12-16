@@ -23,6 +23,8 @@
   .hero .tag{letter-spacing:3px;font-weight:600;}
   .hero h1{font-size:64px;margin:10px 0;text-transform:uppercase;}
   .hero .date{font-size:28px;font-weight:700;margin-bottom:24px;letter-spacing:2px;}
+  .hero-btns{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;}
+  .hero-btns .btn{width:320px;max-width:100%;}
   section{padding:80px 20px;max-width:1100px;margin:0 auto;}
   section h2{font-size:36px;color:var(--navy);text-transform:uppercase;}
   section h3{color:var(--pink);text-transform:uppercase;letter-spacing:2px;margin-bottom:16px;font-size:14px;}
@@ -37,6 +39,13 @@
   .stats strong{font-size:24px;color:var(--pink);display:block;margin-bottom:6px;}
   .info-box{background:#fff5fa;border-left:4px solid var(--pink);padding:24px;border-radius:8px;margin-top:30px;}
   .info-box p{margin-bottom:10px;}
+  .loc-row{display:flex;gap:20px;flex-wrap:wrap;align-items:stretch;margin-top:30px;}
+  .loc-row .info-box{flex:1 1 320px;margin-top:0;display:flex;flex-direction:column;justify-content:center;}
+  .loc-link{color:var(--pink);font-weight:700;text-decoration:underline;}
+  .promo-box{flex:0 1 240px;background:var(--pink);color:#fff;border-radius:8px;padding:20px;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;}
+  .promo-pct{font-size:36px;line-height:1.1;}
+  .promo-code{background:#fff;color:var(--navy);padding:6px 16px;border-radius:6px;letter-spacing:2px;}
+  @media(max-width:640px){.promo-box{flex-basis:100%;}}
   footer{background:var(--navy);color:#fff;padding:40px 20px;text-align:center;}
   footer nav ul{justify-content:center;margin-bottom:20px;}
   footer a{opacity:.85;color:#fff;}
@@ -84,7 +93,7 @@
   <nav>
     <ul>
       <li><a href="#presentation">Presentation</a></li>
-      <li><a href="#inscription">Inscription</a></li>
+      <li><a href="https://www.klikego.com/inscription/swimrun-cote-beaute-2027/triathlon/1643670876505-6" target="_blank" rel="noopener">Inscription</a></li>
       <li><a href="#courses">Courses</a></li>
       <li><a href="#challenge">Challenge</a></li>
       <li><a href="#partenaires">Partenaires</a></li>
@@ -97,8 +106,10 @@
   <div class="tag">EDITION 2027</div>
   <h1>Swimrun Royan</h1>
   <div class="date">25 SEPTEMBRE 2027</div>
-  <a class="btn" href="#inscription">Inscriptions a venir</a>
-  <p style="margin-top:30px;font-size:14px;letter-spacing:1px;">Ouverture des inscriptions prochainement</p>
+  <div class="hero-btns">
+    <a class="btn" href="https://www.klikego.com/inscription/swimrun-cote-beaute-2027/triathlon/1643670876505-6" target="_blank" rel="noopener">Inscriptions sur Klikego</a>
+    <a class="btn" href="https://view.genially.com/6022dbac5727d160222acc70" target="_blank" rel="noopener">Newsletter</a>
+  </div>
 </section>
 
 <section id="presentation">
@@ -121,11 +132,18 @@
     <h3>Inscription</h3>
     <h2>Lancez-vous !</h2>
     <p class="date" style="color:var(--navy);">25 Septembre 2027</p>
-    <span class="btn btn-off" aria-disabled="true">Inscriptions a venir</span>
+    <a class="btn" href="https://www.klikego.com/inscription/swimrun-cote-beaute-2027/triathlon/1643670876505-6" target="_blank" rel="noopener">Inscriptions sur Klikego</a>
   </div>
-  <div class="info-box">
-    <p><strong>Inscriptions a venir :</strong> les inscriptions pour l'edition 2027 ouvriront prochainement. Les dates d'ouverture et les tarifs seront annonces ici et sur la page Facebook du club.</p>
-    <p>Le tarif comprend la navette entre la plage de Royan et la Grande Cote (Saint-Palais-sur-Mer), la dotation coureur, la securite de l'epreuve, les ravitaillements et le repas final. A l'inscription, vous pourrez egalement soutenir l'association royannaise Onco Entraide par un don.</p>
+  <div class="loc-row">
+    <div class="info-box">
+      <p><strong>Location de combinaison swimrun</strong> possible avec notre prestataire via ce lien :</p>
+      <p><a class="loc-link" href="https://myswim.fr/location-de-combinaison-swimrun" target="_blank" rel="noopener">Louer ma combinaison sur MySwim</a></p>
+    </div>
+    <div class="promo-box">
+      <strong class="promo-pct">-20%</strong>
+      <span>avec le code promo</span>
+      <strong class="promo-code">LOCROYAN</strong>
+    </div>
   </div>
 </section>
 
@@ -236,7 +254,7 @@
   <div class="contact-info center">
     <p>Organise par le Triath'Club Royannais</p>
     <p>Royan, Charente-Maritime (17200)</p>
-    <p>Responsable inscriptions : Jean-Christophe Meriguet - <a href="https://www.klikego.com/inscription/swimrun-cote-beaute-2026/triathlon/1643670876505-5" target="_blank" rel="noopener">contacter via Klikego</a></p>
+    <p>Responsable inscriptions : Jean-Christophe Meriguet - <a href="https://www.klikego.com/inscription/swimrun-cote-beaute-2027/triathlon/1643670876505-6" target="_blank" rel="noopener">contacter via Klikego</a></p>
     <p><a href="https://www.facebook.com/profile.php?id=100054864318457" target="_blank" rel="noopener">Suivre le club sur Facebook</a></p>
   </div>
 </section>
@@ -245,7 +263,7 @@
   <nav>
     <ul>
       <li><a href="#presentation">Presentation</a></li>
-      <li><a href="#inscription">Inscription</a></li>
+      <li><a href="https://www.klikego.com/inscription/swimrun-cote-beaute-2027/triathlon/1643670876505-6" target="_blank" rel="noopener">Inscription</a></li>
       <li><a href="#courses">Courses</a></li>
       <li><a href="#challenge">Challenge</a></li>
       <li><a href="#partenaires">Partenaires</a></li>
