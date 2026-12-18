@@ -20,7 +20,19 @@
   .btn-off{background:#9aa5b5 !important;cursor:default;}
   .btn{background:var(--pink);color:#fff;padding:14px 32px;border-radius:30px;font-weight:700;text-transform:uppercase;display:inline-block;border:none;cursor:pointer;}
   .hero{position:relative;text-align:center;padding:100px 20px;background:linear-gradient(rgba(19,42,76,.55),rgba(19,42,76,.55)),url('https://swimrun-royan.com/images/background_accueil.png') center/cover no-repeat;color:#fff;}
-  .hero .tag{letter-spacing:3px;font-weight:600;}
+  .hero{padding:40px 20px 70px;}
+  .hero .tag{letter-spacing:3px;font-weight:600;margin-bottom:40px;}
+  .hero .edition-badge{position:absolute;top:20px;right:24px;background:#fff;color:var(--navy);border-radius:14px;padding:10px 18px;text-align:center;line-height:1.1;box-shadow:0 4px 16px rgba(0,0,0,.25);}
+  .hero .edition-badge strong{display:block;font-size:34px;color:var(--pink);}
+  .hero .edition-badge span{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;}
+  .hero .finale{display:inline-block;margin-top:40px;padding:14px 30px;border:3px solid #ffc629;border-radius:12px;color:#ffc629;font-size:30px;font-weight:800;text-transform:uppercase;letter-spacing:2px;line-height:1.25;background:rgba(0,0,0,.25);}
+  .hero .finale small{display:block;font-size:14px;letter-spacing:4px;color:#fff;font-weight:700;margin-bottom:4px;}
+  @media(max-width:640px){
+    .hero .edition-badge{position:static;display:inline-block;margin-bottom:16px;}
+    .hero .tag{margin-bottom:24px;}
+    .hero h1{font-size:40px;}
+    .hero .finale{font-size:22px;padding:12px 18px;}
+  }
   .hero h1{font-size:64px;margin:10px 0;text-transform:uppercase;}
   .hero .date{font-size:28px;font-weight:700;margin-bottom:24px;letter-spacing:2px;}
   .hero-btns{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;}
@@ -105,6 +117,7 @@
 </header>
 
 <section class="hero" id="accueil">
+  <div class="edition-badge"><strong>10<sup>e</sup></strong><span>Edition</span></div>
   <div class="tag">EDITION 2027</div>
   <h1>Swimrun Royan</h1>
   <div class="date">25 SEPTEMBRE 2027</div>
@@ -112,6 +125,7 @@
     <a class="btn" href="https://www.klikego.com/inscription/swimrun-cote-beaute-2027/triathlon/1643670876505-6" target="_blank" rel="noopener">Inscriptions sur Klikego</a>
     <a class="btn" href="https://view.genially.com/6022dbac5727d160222acc70" target="_blank" rel="noopener">Newsletter</a>
   </div>
+  <div class="finale"><small>&#127942; Royan accueille la</small>Finale des Championnats de France</div>
 </section>
 
 <section id="presentation">
